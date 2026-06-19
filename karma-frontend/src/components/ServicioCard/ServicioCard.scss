@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.servicio-card {
+  @include card-base;
+  padding: $spacing-xl;
+  text-align: center;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: $color-primario-light;
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-md;
+    background: rgba($color-primario, 0.1);
+    @include flex-center;
+    font-size: 1.8rem;
+    color: $color-primario;
+    margin: 0 auto $spacing-md;
+    transition: $transition;
+  }
+
+  &:hover &__icon {
+    background: $color-primario;
+    color: $color-blanco;
+  }
+
+  &__nombre {
+    font-family: $font-display;
+    font-size: 1.2rem;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__desc {
+    color: $color-texto-suave;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__duracion {
+    color: $color-texto-suave;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+}

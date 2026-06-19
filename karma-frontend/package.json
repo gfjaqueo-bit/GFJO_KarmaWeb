@@ -1,0 +1,32 @@
+{
+  "name": "karma-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0",
+    "axios": "^1.7.0",
+    "react-hook-form": "^7.52.0",
+    "react-toastify": "^10.0.5",
+    "react-icons": "^5.2.1",
+    "recharts": "^2.12.0",
+    "dayjs": "^1.11.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "sass": "^1.77.0",
+    "vite": "^6.0.0",
+    "eslint": "^9.0.0",
+    "@eslint/js": "^9.0.0",
+    "globals": "^15.0.0",
+    "prop-types": "^15.8.1"
+  }
+}

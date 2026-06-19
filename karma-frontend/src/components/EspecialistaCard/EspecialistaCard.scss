@@ -1,0 +1,84 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.especialista-card {
+  @include card-base;
+  overflow: hidden;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+
+  &__foto {
+    height: 220px;
+    overflow: hidden;
+    background: $color-fondo-alt;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover img { transform: scale(1.05); }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+  }
+
+  &__nombre {
+    font-family: $font-display;
+    font-size: 1.3rem;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__titulo {
+    color: $color-primario;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__desc {
+    color: $color-texto-suave;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: $spacing-md;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    margin-bottom: $spacing-md;
+  }
+
+  .chip {
+    background: rgba($color-primario, 0.1);
+    color: $color-primario;
+    border-radius: $radius-full;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    &--more {
+      background: $color-fondo-alt;
+      color: $color-texto-suave;
+    }
+  }
+
+  &__btn {
+    @include btn-secondary;
+    width: 100%;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+}

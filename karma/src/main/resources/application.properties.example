@@ -1,0 +1,47 @@
+# Servidor
+server.port=5050
+
+# Base de datos MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/karma_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8
+spring.datasource.username=TU_USUARIO_DB
+spring.datasource.password=TU_PASSWORD_DB
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
+
+# JWT (minimo 256 bits)
+app.jwt.secret=TU_JWT_SECRET_KEY_MINIMO_256_BITS
+app.jwt.expiration=86400000
+
+# Mail (Gmail SMTP) — usa una App Password de Google, no tu contraseña real
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=TU_CORREO@gmail.com
+spring.mail.password=TU_APP_PASSWORD_GMAIL
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+
+# Springdoc OpenAPI
+springdoc.api-docs.path=/api-docs
+springdoc.swagger-ui.path=/swagger-ui.html
+springdoc.swagger-ui.operationsSorter=method
+
+# Logging
+logging.level.com.example.karma=INFO
+logging.level.org.springframework.security=WARN
+
+# Actuator
+management.endpoints.web.exposure.include=health,info
+
+# Multipart
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=10MB
+
+# URL base del servidor
+karma.app.base-url=http://localhost:5050

@@ -1,0 +1,17 @@
+# Backend
+karma/target/
+karma/src/main/resources/application.properties
+karma/src/test/resources/application.properties
+
+# Frontend
+karma-frontend/node_modules/
+karma-frontend/dist/
+karma-frontend/.env
+karma-frontend/.env.local
+karma-frontend/.env.production
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

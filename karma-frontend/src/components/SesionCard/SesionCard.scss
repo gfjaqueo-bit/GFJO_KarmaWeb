@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.sesion-card {
+  @include card-base;
+  padding: $spacing-lg;
+  border-left: 4px solid $color-borde;
+  transition: $transition;
+
+  &--pendiente  { border-left-color: $color-advertencia; }
+  &--confirmada { border-left-color: $color-exito; }
+  &--completada { border-left-color: #1E40AF; }
+  &--cancelada  { border-left-color: $color-error; opacity: 0.7; }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+
+  &__servicio {
+    font-weight: 700;
+    color: $color-texto;
+    font-size: 1rem;
+  }
+
+  &__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    @include mobile { grid-template-columns: 1fr; }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: 0.9rem;
+    color: $color-texto-suave;
+
+    svg { color: $color-primario; flex-shrink: 0; }
+  }
+
+  &__actions {
+    border-top: 1px solid $color-borde;
+    padding-top: $spacing-md;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

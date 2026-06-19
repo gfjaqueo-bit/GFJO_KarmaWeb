@@ -1,0 +1,20 @@
+# Compiled output
+target/
+
+# Credentials — never commit real values
+src/main/resources/application.properties
+src/test/resources/application.properties
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

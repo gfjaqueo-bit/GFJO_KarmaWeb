@@ -1,0 +1,129 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background: $color-fondo-dark;
+  color: rgba($color-blanco, 0.75);
+
+  &__container {
+    @include container;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: $spacing-xxl;
+    padding-top: $spacing-xxl;
+    padding-bottom: $spacing-xxl;
+
+    @include tablet { grid-template-columns: 1fr 1fr; }
+    @include mobile { grid-template-columns: 1fr; gap: $spacing-xl; }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-family: $font-display;
+    font-size: 1.8rem;
+    color: $color-blanco;
+    margin-bottom: $spacing-xs;
+
+    svg { color: $color-primario-light; }
+  }
+
+  &__tagline {
+    color: $color-primario-light;
+    font-size: 0.9rem;
+    margin-bottom: $spacing-md;
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__social {
+    display: flex;
+    gap: $spacing-sm;
+
+    a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba($color-blanco, 0.1);
+      @include flex-center;
+      font-size: 1.1rem;
+      color: $color-blanco;
+      transition: $transition;
+
+      &:hover { background: $color-primario; }
+    }
+  }
+
+  &__links {
+    h4 {
+      color: $color-blanco;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: $spacing-lg;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+
+    a {
+      font-size: 0.9rem;
+      color: rgba($color-blanco, 0.65);
+      text-decoration: none;
+      transition: $transition;
+
+      &:hover { color: $color-primario-light; }
+    }
+  }
+
+  &__contact {
+    h4 {
+      color: $color-blanco;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: $spacing-lg;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-lg;
+    }
+
+    li {
+      display: flex;
+      gap: $spacing-sm;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: rgba($color-blanco, 0.65);
+
+      svg { color: $color-primario-light; flex-shrink: 0; margin-top: 2px; }
+    }
+  }
+
+  &__hours {
+    font-size: 0.85rem;
+    color: rgba($color-blanco, 0.55);
+    line-height: 1.75;
+
+    strong { color: rgba($color-blanco, 0.8); }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba($color-blanco, 0.1);
+    text-align: center;
+    padding: $spacing-lg 0;
+    font-size: 0.82rem;
+    color: rgba($color-blanco, 0.4);
+  }
+}

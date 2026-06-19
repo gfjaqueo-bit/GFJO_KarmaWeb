@@ -1,0 +1,116 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.bloque-selector {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    font-size: 0.95rem;
+    color: $color-texto;
+  }
+
+  &__fechas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__fecha-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: $spacing-sm $spacing-md;
+    border: 1.5px solid $color-borde;
+    border-radius: $radius-md;
+    background: $color-blanco;
+    cursor: pointer;
+    transition: $transition;
+    min-width: 56px;
+
+    .dia     { font-size: 0.7rem; text-transform: uppercase; color: $color-texto-suave; }
+    .numero  { font-size: 1.3rem; font-weight: 700; color: $color-texto; }
+    .mes     { font-size: 0.7rem; text-transform: uppercase; color: $color-texto-suave; }
+
+    &.active, &:hover {
+      border-color: $color-primario;
+      background: $color-primario;
+
+      .dia, .numero, .mes { color: $color-blanco; }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: $spacing-sm;
+  }
+
+  &__slot {
+    padding: $spacing-sm $spacing-md;
+    border: 1.5px solid $color-borde;
+    border-radius: $radius-md;
+    background: $color-blanco;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: $color-texto;
+    transition: $transition;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &:hover {
+      border-color: $color-primario;
+      background: rgba($color-primario, 0.04);
+    }
+
+    &.active {
+      background: rgba($color-primario, 0.08);
+      border-color: $color-primario;
+    }
+  }
+
+  .bloque-hora {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .bloque-tipo {
+    font-size: 0.75rem;
+    color: $color-texto-suave;
+  }
+
+  .bloque-modalidad {
+    font-size: 0.75rem;
+    color: $color-texto-suave;
+  }
+
+  .bloque-salud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+
+    &__tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.02em;
+
+      &--fonasa { background: #D4EDDA; color: #1B6B35; }
+      &--isapre { background: #CCE5FF; color: #004085; }
+    }
+  }
+
+  &__empty {
+    color: $color-texto-suave;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+}

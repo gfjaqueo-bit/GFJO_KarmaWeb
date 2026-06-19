@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero-section {
+  position: relative;
+  background: linear-gradient(135deg, $color-fondo-dark 0%, #1d2e1e 100%);
+  padding: 80px 0 $spacing-xxl;
+  overflow: hidden;
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba($color-primario, 0.15) 0%, transparent 60%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: $spacing-xxl;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: $color-blanco;
+    margin-bottom: $spacing-md;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1.1rem;
+    color: rgba($color-blanco, 0.75);
+    max-width: 600px;
+    margin: 0 auto $spacing-xl;
+    line-height: 1.75;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  &__btn-outline {
+    @include btn-base;
+    color: $color-blanco;
+    border-color: rgba($color-blanco, 0.5);
+    font-size: 0.95rem;
+
+    &:hover {
+      background: rgba($color-blanco, 0.1);
+      border-color: $color-blanco;
+    }
+  }
+}
